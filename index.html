@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15161a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🎬</text></svg>">
+  <title>Call Sheet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="editor">
+      <h1>Build the call sheet</h1>
+      <p class="intro">Fill in the day. The sheet builds itself.</p>
+      <button type="button" id="example">Load an example day</button>
+      <section>
+        <h2>Shoot day</h2>
+        <label>Date <input type="date" id="date"></label>
+        <label>Location <input id="location" placeholder="Alappuzha beach"></label>
+        <label>General call <input type="time" id="call"></label>
+      </section>
+      <section>
+        <h2>Add a scene</h2>
+        <form id="scene-form">
+          <label>Scene number <input name="number" required></label>
+          <label>Description <input name="description" required></label>
+          <label>Time <input type="time" name="time" required></label>
+          <button>Save scene</button>
+        </form>
+        <details>
+          <summary>Paste a scene list</summary>
+          <p>One per line: number, description, time</p>
+          <textarea id="paste" rows="4" aria-label="Scene list" placeholder="1, Meera arrives at the jetty, 7:30am&#10;2A, Argument on the boat, 14:00"></textarea>
+          <button type="button" id="import">Add scenes</button>
+          <p id="import-status" role="status"></p>
+        </details>
+      </section>
+      <section>
+        <h2>Add cast</h2>
+        <form id="cast-form">
+          <label>Name <input name="name" required></label>
+          <label>Character <input name="character" required></label>
+          <label>Call time <input type="time" name="time" required></label>
+          <button>Save cast member</button>
+        </form>
+      </section>
+    </div>
+
+    <article>
+      <header>
+        <p class="kicker">Call sheet</p>
+        <h2 id="out-date"></h2>
+        <p id="out-location"></p>
+        <p id="out-stats" class="stats"></p>
+        <p class="call">General call <time id="out-call"></time></p>
+      </header>
+      <h3>Cast calls</h3>
+      <ul id="out-cast"></ul>
+      <h3>Scenes</h3>
+      <ul id="out-scenes"></ul>
+      <div class="buttons">
+        <button type="button" id="share">Share link</button>
+        <button type="button" id="print">Print</button>
+      </div>
+      <p id="status" role="status"></p>
+    </article>
+  </main>
+  <script src="sheet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
